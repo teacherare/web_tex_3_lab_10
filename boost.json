@@ -1,0 +1,19 @@
+{
+    "agents": [
+        "copilot"
+    ],
+    "cloud": false,
+    "guidelines": true,
+    "mcp": true,
+    "nightwatch": false,
+    "sail": false,
+    "skills": [
+        "infer-conventions",
+        "ai-sdk-development",
+        "laravel-best-practices",
+        "testing-best-practices",
+        "tailwindcss-development",
+        "ai-form-autofill",
+        "portfolio-statistics"
+    ]
+}
