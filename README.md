@@ -1,58 +1,129 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 10-laboratoriya ishi
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**Laravel AI SDK yordamida turli manbalardan ma’lumotlarni olish, qayta ishlash va web-ilovaga integratsiya qilish**
 
-## About Laravel
+Ushbu yo‘riqnoma loyihani Windows tizimida OSPanel, MySQL va Visual Studio Code yordamida ishga tushirish uchun mo‘ljallangan. Buyruqlar PowerShell terminalida bajariladi.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 1. Loyiha fayllarini tayyorlash
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+GitHub sahifasida **Code → Download ZIP** tanlanadi. Arxiv alohida papkaga chiqariladi. VS Code orqali `artisan` va `composer.json` fayllari joylashgan papka ochiladi. **Terminal → New Terminal** orqali terminal ishga tushiriladi.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Laboratoriyada PHP 8.4, Composer va MySQL ishlatilgan. PHP hamda Composer mavjudligi tekshiriladi.
 
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```powershell
+php -v
+composer --version
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Quyidagi buyruqlar loyiha papkasida bajariladi.
 
-## Contributing
+```powershell
+composer install
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Faqat yangi lokal nusxada, `APP_KEY` bo‘sh bo‘lsa, dastur kaliti yaratiladi.
 
-## Code of Conduct
+```powershell
+php artisan key:generate
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Agar loyiha Vite orqali yig‘iladigan resurslardan foydalansa va ular tayyorlanmagan bo‘lsa, Node.js hamda npm o‘rnatilgan muhitda quyidagi buyruqlar bajariladi.
 
-## Security Vulnerabilities
+```powershell
+npm install
+npm run build
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## 2. MySQL bazasini ulash
 
-## License
+OSPanel’da MySQL ishga tushiriladi. Avvalgi laboratoriya ma’lumotlarini saqlash uchun `portfolio_lab10` nomli yangi, bo‘sh baza yaratiladi. Loyiha papkasidagi `.env` faylida mavjud parametrlar quyidagi namunaga moslab tahrirlanadi.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```dotenv
+APP_URL=http://127.0.0.1:8000
+DB_CONNECTION=mysql
+DB_HOST=127.0.1.18
+DB_PORT=3306
+DB_DATABASE=portfolio_lab10
+DB_USERNAME=root
+DB_PASSWORD=
+QUEUE_CONNECTION=database
+```
+
+`DB_HOST`, port, foydalanuvchi nomi va parol OSPanel’dagi haqiqiy MySQL sozlamalariga mos bo‘lishi kerak. Namunadagi IP manzil boshqa kompyuterda farq qilishi mumkin.
+
+## 3. Gemini xizmatini sozlash
+
+Sun’iy intellekt yordamida matn, rasm va PDF hujjatlarini tahlil qilish uchun [Google AI Studio](https://aistudio.google.com/apikey) orqali shaxsiy API kaliti olinadi. Kalitni olish tartibi 8-laboratoriya ishida bayon etilgan.
+
+`.env` faylida quyidagi parametrlar to‘ldiriladi. Asosiy va zaxira modellar hisob uchun mavjud bo‘lgan, topshiriqqa mos ikkita turli modeldan tanlanadi. Quyida laboratoriyada ishlatilgan model nomlari keltirilgan.
+
+```dotenv
+GEMINI_API_KEY=
+GEMINI_MODEL=gemini-4-hydrogen
+GEMINI_FALLBACK_MODEL=gemini-3.1-flash-lite
+```
+
+> API kaliti faqat lokal `.env` fayliga yoziladi. Ushbu fayl GitHub’ga yuklanmaydi. Sinov uchun ochiq yoki tashqi xizmatga yuborishga ruxsat etilgan materiallardan foydalaniladi.
+
+## 4. Jadvallar va administrator hisobini yaratish
+
+`.env` saqlangach, quyidagi buyruqlar ketma-ket bajariladi.
+
+```powershell
+php artisan config:clear
+php artisan migrate
+php artisan storage:link
+```
+
+Tayyor loyihada AI SDK migratsiyalari mavjud bo‘lsa, ularni qayta nashr qilish talab etilmaydi. `storage:link` ommaviy fayllar va rasmlarni brauzer orqali ochish uchun bog‘lanish yaratadi.
+
+6-laboratoriyadagi lokal administrator hisobini yaratish buyrug‘i bajariladi.
+
+```powershell
+php artisan db:seed --class=AdminSeeder
+```
+
+Terminaldagi so‘rovlarga muvofiq ism, foydalanuvchi nomi, elektron pochta manzili va parol kiritiladi. Avval yaratilgan administrator hisobi mavjud bo‘lsa, ushbu amal o‘tkazib yuboriladi.
+
+## 5. Loyihani ishga tushirish
+
+VS Code’da loyiha papkasidan uchta alohida terminal ochiladi. Har birida jadvaldagi tegishli buyruq bajariladi. Jarayonlar ishlashi uchun terminal oynalari ochiq qoldiriladi.
+
+| Terminal | Buyruq | Vazifasi |
+|---|---|---|
+| 1 | `php artisan serve` | Lokal web-serverni ishga tushiradi |
+| 2 | `php artisan queue:work database --queue=default --sleep=3 --tries=1` | Navbatga qo‘yilgan vazifalarni bajaradi |
+| 3 | `php artisan schedule:work` | Rejalashtirilgan vazifalarni belgilangan vaqtda ishga tushiradi |
+
+- [Bosh sahifa](http://127.0.0.1:8000)
+- [Administrator bo‘limi](http://127.0.0.1:8000/admin)
+
+Agar birinchi terminalda boshqa port ko‘rsatilsa, havolalardagi `8000` shu port bilan almashtiriladi. Ish tugagach, har bir terminaldagi jarayon `Ctrl+C` orqali to‘xtatiladi.
+
+## 6. Natijani tekshirish
+
+1. **Publications** bo‘limida yangi nashr qo‘shish sahifasi ochiladi. AI yordamida to‘ldirish oynasida **Matn** tanlanadi va quyidagi namuna kiritiladi.
+
+   > Karimov A., Salimov B. Web dasturlash asoslari. O‘quv qo‘llanma. Toshkent, Ilm nashriyoti, 2025. 248 bet.
+
+2. Tahlildan so‘ng nom, mualliflar, yil va sahifalar soni manba bilan solishtiriladi. Manbada DOI berilmaganligi sababli bu maydon bo‘sh qolishi kerak. Kerakli qiymatlar tanlanib, formaga joylashtiriladi. Yozuv administrator tasdiqlagandan keyin saqlanadi.
+3. **Scientific Metrics** bo‘limida ochiq ilmiy profil havolasi saqlanadi. Ikkinchi terminalda vazifa bajarilishi, administrator sahifasida yangilanish holati va bosh sahifada olingan natijalar tekshiriladi.
+
+Statistikani rejalashtirilgan vaqtni kutmasdan yangilash uchun qo‘shimcha terminalda `php artisan scientific-metrics:refresh` bajariladi. Rejani ko‘rish uchun `php artisan schedule:list` ishlatiladi.
+
+**Natijani talqin qilish.** Profil havolasi saqlangan bo‘lsa ham, tashqi platforma statistikani bermasligi mumkin. Scopus va Web of Science uchun alohida foydalanish huquqi talab qilinishi mumkin. Yillik qiymatlar olinmasa, diagramma ko‘rsatilmaydi. Administrator bo‘limida oxirgi yangilanish holati tekshiriladi.
+
+## 7. Ko‘p uchraydigan muammolar
+
+| Holat | Tekshiriladigan amal |
+|---|---|
+| `vendor/autoload.php` topilmadi | Loyiha papkasida `composer install` bajariladi. |
+| MySQL ulanishni rad etdi | OSPanel’da MySQL ishga tushganligi, `DB_HOST` va `DB_PORT` tekshiriladi. |
+| Jadval yoki ustun topilmadi | Baza nomi va `php artisan migrate:status` natijasi tekshiriladi. Kutilayotgan migratsiyalar `php artisan migrate` orqali bajariladi. |
+| `Table already exists` | Baza va migratsiyalar tarixi solishtiriladi. Mavjud ma’lumotlarni saqlash uchun `migrate:fresh` ishlatilmaydi. |
+| Vazifa `queued` holatida qolmoqda | Ikkinchi terminaldagi Worker ishlayotgani va navbat nomi tekshiriladi. |
+| Gemini sozlamalari o‘zgardi | `php artisan config:clear` bajariladi. Ishlayotgan Worker to‘xtatilib, qayta ishga tushiriladi. |
+| Rasmlar ko‘rinmayapti | `public/storage` bog‘lanishi va `storage/app/public` ichida asl fayllar borligi tekshiriladi. |
+
+GitHub’dan yuklangan yangi nusxada muallifning lokal bazasidagi yozuvlar va shaxsiy yuklamalar bo‘lmasligi mumkin. Bunday holda sinov ma’lumotlari administrator bo‘limi orqali kiritiladi.
